@@ -1,0 +1,8 @@
+{
+  "name": "ZORO AI Tech Mentor Studio",
+  "description": "End-to-end Tamil software engineering educational video production and YouTube publishing studio for @codewithzoro786.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

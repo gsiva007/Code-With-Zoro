@@ -1,0 +1,1221 @@
+# PROJECT MASTER PROMPT: ZORO AI TECH MENTOR STUDIO
+
+## 1. Project Vision
+
+Build a complete, production-ready web application called **ZORO AI Tech Mentor Studio**.
+
+The platform will help me create professional animated educational YouTube videos in Tamil, teaching software development and interview preparation topics.
+
+This is not a basic AI chatbot or script generator. It must be an end-to-end educational video production and YouTube publishing management system.
+
+The application must support:
+
+1. AI provider selection and script generation.
+2. Technical interview question research and validation.
+3. Tamil educational script generation.
+4. Character-consistent scene prompt generation.
+5. Voice selection and audio generation.
+6. Manual video clip uploads.
+7. Video merging and full-video preview.
+8. YouTube metadata and thumbnail generation.
+9. Manual approval and YouTube publishing.
+10. Video scheduling and publishing history.
+
+Build a functional application, not just a UI prototype. All buttons, forms, workflows, backend operations, and database persistence must work.
+
+---
+
+## 2. YouTube Channel Integration
+
+My YouTube channel:
+
+https://www.youtube.com/@codewithzoro786
+
+Application name: ZORO AI Tech Mentor Studio.
+
+Create a professional header navigation bar with:
+
+- ZORO logo.
+- Dashboard.
+- Create Video.
+- Projects.
+- Video Editor.
+- YouTube Metadata.
+- Publishing Schedule.
+- History.
+- Settings.
+- Google/YouTube connection status.
+- User profile and sign-out.
+
+### Google authentication
+
+Implement secure Google OAuth 2.0 authentication.
+
+Requirements:
+
+- Allow me to connect my YouTube channel.
+- Request only the required YouTube permissions.
+- Never ask for or store my Google password.
+- Display the connected channel name, handle, and channel ID.
+- Verify that the connected channel matches @codewithzoro786.
+- Display connection status.
+- Support disconnecting and reconnecting.
+- Store tokens securely on the backend.
+- Handle token expiration and refresh securely.
+
+Use YouTube Data API v3 for uploading, scheduling, and managing videos.
+
+Important: Google login and YouTube upload authorization are separate concerns. Ensure the application has the correct upload permissions before enabling publishing.
+
+---
+
+## 3. Dashboard Design
+
+Create a clean, premium, modern SaaS dashboard.
+
+Use a dark navy and charcoal technology theme with electric blue, cyan, and subtle purple highlights.
+
+Dashboard statistics:
+
+- Total Videos Created.
+- Scripts Generated.
+- Videos Awaiting Approval.
+- Videos Ready to Publish.
+- Scheduled Videos.
+- Published Videos.
+
+Dashboard sections:
+
+- Create New Video.
+- Recent Projects.
+- Pending Approvals.
+- Upcoming Scheduled Videos.
+- YouTube Connection.
+- AI Provider Status.
+
+Provide a responsive layout for desktop, tablet, and mobile.
+
+---
+
+## 4. Three AI Provider Modules
+
+Create three selectable AI provider modules.
+
+The initial providers should be:
+
+1. Gemini.
+2. ChatGPT.
+3. Claude.
+
+Each provider must have:
+
+- Provider name and logo.
+- Connection/readiness status.
+- Model selection where supported.
+- API configuration.
+- Usage/error information.
+- Generate Script action.
+
+### Important free-tier requirement
+
+I want to use free resources wherever possible.
+
+Do not automatically subscribe to paid services or use paid APIs.
+
+Requirements:
+
+- Prefer genuinely free API tiers and open-source models.
+- Check the current free-tier limits, terms, and availability before integration.
+- Do not claim that a service is free if its API requires payment.
+- Do not silently switch to a paid model when a free quota is exhausted.
+- Display a clear warning when a provider requires a paid API.
+- Provide a local open-source model fallback where practical.
+- Never incur charges without my explicit permission.
+
+Important technical distinction: Free ChatGPT, Gemini, and Claude website subscriptions do not automatically provide free API access. Implement provider adapters that use authorized APIs, not browser automation of consumer chat interfaces.
+
+Allow me to select one provider before generating each script.
+
+---
+
+## 5. Educational Content Categories
+
+The application must focus on software engineering education and interview preparation.
+
+Create category selection with these options:
+
+### C# Programming
+- C# Fundamentals.
+- OOP Concepts.
+- Collections.
+- Exception Handling.
+- Delegates and Events.
+- LINQ.
+- Async/Await.
+- Advanced C#.
+
+### Object-Oriented Programming
+- Encapsulation.
+- Inheritance.
+- Polymorphism.
+- Abstraction.
+- Interface vs Abstract Class.
+- SOLID Principles.
+- Real-world OOP examples.
+
+### .NET Development
+- .NET Fundamentals.
+- ASP.NET Core.
+- Web API.
+- Dependency Injection.
+- Middleware.
+- Entity Framework Core.
+- Authentication and JWT.
+- Clean Architecture.
+- Microservices.
+
+### SQL
+- SQL Fundamentals.
+- Joins.
+- Subqueries.
+- Stored Procedures.
+- Indexing.
+- Transactions.
+- Window Functions.
+- Query Optimization.
+
+### System Design
+- System Design Fundamentals.
+- Low-Level Design.
+- High-Level Design.
+- Database Design.
+- Caching.
+- Load Balancing.
+- Message Queues.
+- Scalability.
+- Real-world system design problems.
+
+### Microsoft Azure
+- Azure Fundamentals.
+- App Services.
+- Azure Functions.
+- Azure SQL.
+- Blob Storage.
+- Service Bus.
+- API Management.
+- CI/CD.
+- Azure Architecture.
+
+Allow additional categories and custom topics to be added later.
+
+### Content configuration
+
+Allow me to choose:
+
+- Main category.
+- Subcategory.
+- Specific topic.
+- Difficulty: Beginner / Intermediate / Advanced.
+- Target audience: Fresher / 1–3 Years / 3–5 Years / Experienced.
+- Number of interview questions.
+- Video duration.
+- Language: Tamil with English technical terminology.
+- Teaching style.
+- Selected AI provider.
+
+Provide a Generate Script button on the left side of the main content-generation workspace.
+
+---
+
+## 6. Script Generation — Most Important Module
+
+The generated script must teach the topic properly, not simply list definitions.
+
+The main goal is to help Tamil-speaking developers understand concepts and prepare for real technical interviews.
+
+### Research requirements
+
+For each topic:
+
+1. Identify important and commonly asked interview questions.
+2. Prioritize questions based on relevance to the selected experience level.
+3. Validate technical answers.
+4. Avoid invented interview statistics.
+5. Use official documentation and reliable technical references when researching.
+6. Include practical code examples where relevant.
+7. Clearly distinguish beginner and advanced questions.
+
+### Every educational question must follow this structure
+
+**1. Interview Question**
+
+Display the actual interview question.
+
+**2. Direct Answer**
+
+Give a technically correct, concise interview-ready answer.
+
+**3. What is it?**
+
+Explain the concept in simple Tamil.
+
+**4. Why do we use it?**
+
+Explain the real purpose and problem it solves.
+
+**5. How does it work?**
+
+Explain the working principle with a clear example.
+
+**6. Real-life Example**
+
+Use relatable real-world examples.
+
+**7. Tamil Cinema / Meme Connection**
+
+Use appropriate Tamil cinema references, familiar situations, and harmless humour to make difficult concepts memorable.
+
+Do not force a movie reference into every question. Use humour naturally.
+
+**8. Practical Programming Example**
+
+Show correct C# or SQL code where applicable.
+
+Explain the code in understandable Tamil.
+
+**9. Interview Tip**
+
+Explain how to answer the question confidently in an actual interview.
+
+**10. Quick Recap**
+
+End with a memorable summary.
+
+### Teaching language
+
+Use natural conversational Tamil mixed with English technical terms.
+
+For example:
+
+"Encapsulation அப்படின்னா நம்ம data-வை direct-ஆ access பண்ண முடியாத மாதிரி protect பண்ணுற ஒரு concept."
+
+Avoid overly formal Tamil.
+
+Avoid robotic translations.
+
+The teaching should sound like a friendly, experienced Tamil software developer explaining concepts to a junior developer.
+
+### Script quality
+
+- Start with a strong attention-grabbing hook.
+- Introduce the problem before explaining the solution.
+- Maintain an engaging teaching flow.
+- Use short conversational sentences.
+- Include natural pauses.
+- Avoid unnecessary repetition.
+- Explain technical terms clearly.
+- End with a recap and a question encouraging viewers to comment.
+
+Provide an editable script preview.
+
+Allow regeneration of individual questions, explanations, examples, and scenes without regenerating the entire video.
+
+---
+
+## 7. Character Reference — ZORO (Critical Requirement)
+
+I have uploaded an original character reference image named:
+
+**ZORO Character Turnaround Sheet**
+
+This image is the master character reference.
+
+It shows:
+- Front view.
+- Side view.
+- Back view.
+- Facial close-up.
+- Hairstyle details.
+- Earphone details.
+- Clothing details.
+
+The character must remain consistent throughout every generated scene.
+
+### Character identity lock
+
+Use the uploaded ZORO character reference as the mandatory visual identity reference.
+
+Preserve:
+
+- Same face and facial proportions.
+- Same curly, voluminous dark hairstyle.
+- Same beard and moustache.
+- Same skin tone.
+- Same body proportions.
+- Same red-and-black checked shirt.
+- Same black cargo pants.
+- Same black crossbody bag.
+- Same white sneakers.
+- Same white wired earphones.
+- Same overall illustrated/anime-inspired appearance.
+
+Do not redesign ZORO.
+
+Do not randomly change his clothing, hairstyle, facial structure, or body proportions.
+
+Do not generate a different person who merely resembles ZORO.
+
+### Character prompt requirements
+
+Every scene prompt must explicitly include:
+
+1. Reference the original uploaded ZORO character sheet.
+2. Preserve exact character identity.
+3. Specify the character's pose.
+4. Specify facial expression.
+5. Specify body movement.
+6. Specify camera angle.
+7. Specify environment.
+8. Specify background.
+9. Specify lighting.
+10. Specify scene duration.
+11. Specify lip-sync requirements.
+12. Specify voice identity.
+
+Use the appropriate uploaded reference image in every image/video generation workflow.
+
+### Visual consistency
+
+Maintain character identity across:
+
+- Talking scenes.
+- Teaching scenes.
+- Explainer scenes.
+- Coding demonstrations.
+- Meme scenes.
+- Cinema-inspired scenes.
+- Transitions.
+- Closing scenes.
+
+The character should feel like one consistent animated tech mentor, not different AI-generated characters.
+
+---
+
+## 8. Voice Selection Module
+
+Create a dedicated voice selection interface.
+
+### Main Tech Mentor — ZORO
+
+Required voice characteristics:
+
+- Mature Tamil male voice.
+- Charming and confident.
+- Medium-deep pitch.
+- Native Tamil accent.
+- Friendly and approachable teaching style.
+- Natural Tamil mixed with English technical terms.
+- Clear pronunciation.
+- Natural speaking rhythm.
+- Expressive delivery.
+- Accurate pronunciation of programming terminology.
+
+The Tech Mentor must speak on camera in the teaching scenes.
+
+### Young Boy Voice — Five Options
+
+Provide five selectable young male Tamil voice presets.
+
+The voices should have different characteristics:
+
+1. Young energetic Tamil male.
+2. Young friendly conversational Tamil male.
+3. Young playful/comedic Tamil male.
+4. Young clear educational Tamil male.
+5. Young expressive Tamil male.
+
+For every voice:
+
+- Display voice name.
+- Display a short description.
+- Provide Preview Sample.
+- Allow selection.
+- Save the selected voice with the project.
+
+### Free and licence requirements
+
+Research and integrate genuinely free voice resources.
+
+Prioritize:
+
+- Open-source TTS.
+- Commercial-use-compatible licences.
+- Self-hosted models where practical.
+- Tamil language support.
+- Customizable voice settings.
+
+Do not assume a model is free for commercial use merely because its source code is open source.
+
+Verify model weights, voice assets, and model-specific licences separately.
+
+Display:
+
+- Provider.
+- Model.
+- Voice ID.
+- Licence.
+- Commercial-use permission.
+- Attribution requirements.
+- Hosting requirements.
+
+Do not clone or imitate a real person's voice without authorization.
+
+If a suitable free Tamil voice is unavailable, clearly explain the limitation instead of pretending it works.
+
+---
+
+## 9. Audio and Lip-Sync Requirements
+
+This is a critical production requirement.
+
+The generated audio and animated video must match.
+
+Requirements:
+
+- Accurate Tamil pronunciation.
+- Natural lip movements.
+- Mouth movement synchronized with spoken words.
+- No speaking when the character is supposed to remain silent.
+- Correct facial expressions according to dialogue.
+- Natural pauses.
+- Correct voice consistency across all scenes.
+- No sudden voice changes between scenes.
+
+Where supported, generate audio first and use that exact audio as the reference for lip-sync video generation.
+
+Every scene must store:
+
+- Dialogue.
+- Selected speaker.
+- Voice ID.
+- Audio file.
+- Video file.
+- Duration.
+- Lip-sync status.
+
+If lip-sync cannot be guaranteed by the selected free video tool, display the limitation and provide a manual review status.
+
+### Background music
+
+- Use low-volume background music.
+- Keep dialogue clearly audible.
+- Use royalty-free or appropriately licensed music.
+- Automatically lower background music during dialogue.
+- Avoid copyright-protected movie songs.
+- Allow me to disable or change music.
+
+---
+
+## 10. Scene and Video Prompt Generator
+
+After script approval, generate scene-by-scene video prompts.
+
+Each video scene must be generated based on the approved script.
+
+For every scene, display:
+
+- Scene number.
+- Scene title.
+- Duration.
+- Dialogue.
+- Speaker.
+- Character action.
+- Facial expression.
+- Camera movement.
+- Background environment.
+- Visual effects.
+- Sound effects.
+- Background music.
+- Complete video-generation prompt.
+
+### Scene prompt template
+
+Every prompt must include:
+
+**Character Reference:** Use the exact uploaded ZORO character sheet.
+
+**Identity Lock:** Do not modify the character's face, hair, clothing, proportions, or accessories.
+
+**Scene Action:** Describe precisely what ZORO does.
+
+**Dialogue:** Include the exact approved Tamil dialogue.
+
+**Voice:** Explicitly specify the selected voice preset and voice ID.
+
+**Lip-Sync:** Require mouth movements to match the supplied dialogue audio.
+
+**Background:** Describe the environment according to the topic.
+
+**Camera:** Specify framing, angle, and movement.
+
+**Animation:** Specify body movements, facial expressions, and gestures.
+
+**Audio:** Specify dialogue, sound effects, and low-volume licensed background music.
+
+**Output:** Specify the required aspect ratio, resolution, and duration.
+
+### Educational visual examples
+
+For a C# encapsulation lesson:
+
+- Show ZORO explaining data protection.
+- Display a lock animation.
+- Show a private field and public property.
+- Display a clean C# code snippet.
+- Show a relatable real-life example.
+
+For inheritance:
+
+- Show a parent-child relationship diagram.
+- Display a base class and derived class.
+- Show the code visually.
+- Have ZORO explain how inheritance reduces code duplication.
+
+Use different environments depending on the teaching topic.
+
+Never use random unrelated backgrounds.
+
+---
+
+## 11. Video Upload and Scene Management
+
+I will generate videos using external AI video-generation tools.
+
+The application must support manual video uploads.
+
+### Upload workflow
+
+- Upload individual scene videos.
+- Support multiple file uploads.
+- Associate each uploaded video with its scene number.
+- Show upload progress.
+- Validate file format.
+- Validate file size.
+- Show video preview.
+- Allow replacing a scene video.
+- Allow deleting a scene video.
+- Track missing scenes.
+
+Support common video formats:
+
+- MP4.
+- MOV.
+- WebM.
+- MKV where supported by the processing pipeline.
+
+### Scene management
+
+Display scenes in their original script order.
+
+Allow:
+
+- Reordering scenes.
+- Previewing individual clips.
+- Replacing clips.
+- Editing scene metadata.
+- Checking missing clips.
+- Reviewing scene durations.
+
+Never merge scenes in the wrong order.
+
+---
+
+## 12. Video Merge and Editor Module
+
+Create a dedicated Video Editor.
+
+Provide a prominent **Merge Videos** button.
+
+When clicked:
+
+1. Validate that all required scenes have videos.
+2. Check video compatibility.
+3. Normalize resolution and frame rate where required.
+4. Normalize audio format.
+5. Arrange videos according to scene order.
+6. Combine clips.
+7. Add optional transitions.
+8. Mix dialogue and background music.
+9. Generate the final video.
+10. Save the final video to project storage.
+
+Use FFmpeg or another suitable open-source video-processing solution.
+
+### Video preview
+
+After merging, display a full video preview.
+
+Include:
+
+- Play.
+- Pause.
+- Seek.
+- Volume.
+- Full-screen.
+- Current duration.
+- Total duration.
+
+Allow me to review the entire video before approving it.
+
+### Editing controls
+
+Allow me to:
+
+- Replace a clip.
+- Remove a clip.
+- Reorder clips.
+- Change background music.
+- Adjust music volume.
+- Re-merge the video.
+
+After any change, the final video must be regenerated.
+
+---
+
+## 13. YouTube Metadata Generator
+
+After the final video is ready, generate YouTube metadata.
+
+Use the approved script and final video context.
+
+Generate:
+
+### Video title
+- SEO-friendly.
+- Interesting.
+- Accurate.
+- Clear.
+- Suitable for Tamil technical education.
+
+### Description
+Include:
+- Video summary.
+- Concepts covered.
+- Interview questions discussed.
+- Relevant timestamps.
+- Channel introduction.
+- Relevant hashtags.
+- Educational disclaimer if required.
+
+### Tags
+Provide relevant search tags without keyword stuffing.
+
+### Chapters
+Generate timestamps based on the actual final video duration.
+
+### Thumbnail prompt
+Generate a detailed AI thumbnail-generation prompt.
+
+Thumbnail design should:
+
+- Use ZORO's exact character reference.
+- Have an engaging facial expression.
+- Use a topic-related background.
+- Include a short, readable headline.
+- Use professional YouTube thumbnail composition.
+- Maintain consistent channel branding.
+
+### Thumbnail upload
+
+Provide a manual thumbnail upload control.
+
+I will generate the thumbnail externally and upload the image.
+
+Allow me to preview and approve the thumbnail before publishing.
+
+Do not upload the video until the required thumbnail is supplied and approved, unless I explicitly choose to publish without one.
+
+Validate the thumbnail against YouTube's current image requirements.
+
+---
+
+## 14. Approval Workflow — Mandatory
+
+No automatic publishing.
+
+The application must enforce this workflow:
+
+**Step 1:** Script Generated.
+
+**Step 2:** Script Reviewed.
+
+**Step 3:** Script Approved.
+
+**Step 4:** Scene Prompts Generated.
+
+**Step 5:** Scene Videos Uploaded.
+
+**Step 6:** All Scenes Validated.
+
+**Step 7:** Videos Merged.
+
+**Step 8:** Full Video Previewed.
+
+**Step 9:** Metadata Generated.
+
+**Step 10:** Thumbnail Uploaded and Approved.
+
+**Step 11:** Final Approval.
+
+**Step 12:** Upload or Schedule.
+
+Create a prominent button:
+
+APPROVE & UPLOAD TO YOUTUBE
+
+Before uploading, show a confirmation screen with:
+
+- Final video.
+- Video title.
+- Description.
+- Thumbnail.
+- Visibility setting.
+- Playlist selection.
+- Publishing date/time.
+
+Only proceed when I explicitly confirm.
+
+Never upload or publish automatically in the background without my approval.
+
+---
+
+## 15. YouTube Publishing Module
+
+Integrate YouTube Data API v3.
+
+Requirements:
+
+- Upload video to my connected channel.
+- Upload the approved thumbnail.
+- Add title.
+- Add description.
+- Add tags.
+- Set category.
+- Set visibility.
+- Set made-for-kids status based on my selection.
+- Add playlist if selected.
+- Support public, private, and unlisted publishing.
+- Support scheduling through YouTube's supported publishing fields.
+- Track upload progress.
+- Handle failures and retries safely.
+- Save the returned YouTube video ID.
+- Display the published video URL.
+
+Prevent duplicate uploads when a request times out or fails.
+
+Store upload status and retry information.
+
+Never expose OAuth tokens or API secrets to the frontend.
+
+---
+
+## 16. Publishing Scheduler
+
+Create a dedicated publishing calendar.
+
+I may create 10 or more educational videos in advance.
+
+I want to schedule them and publish them at different times.
+
+Features:
+
+- Calendar view.
+- List view.
+- Scheduled video cards.
+- Date and time selection.
+- Time zone selection (default: Asia/Kolkata).
+- Drag-and-drop rescheduling.
+- Edit scheduled time.
+- Cancel scheduled upload.
+- Pause publishing.
+- Retry failed uploads.
+
+### Batch scheduling
+
+Allow me to select multiple approved videos.
+
+Example:
+
+| Video | Scheduled date | Time |
+|---|---|---|
+| C# Encapsulation | Monday | 7:00 PM |
+| C# Inheritance | Tuesday | 7:00 PM |
+| Polymorphism | Wednesday | 7:00 PM |
+| Abstraction | Thursday | 7:00 PM |
+| Interface vs Abstract Class | Friday | 7:00 PM |
+
+The scheduler must only accept videos that have completed all approval requirements.
+
+Use a reliable backend scheduler and persistent job queue.
+
+Do not depend on a browser tab remaining open.
+
+If a scheduled upload fails, show the reason and notify me inside the application.
+
+---
+
+## 17. History and Project Management
+
+Create a project history page.
+
+Every video project must save:
+
+- Project ID.
+- Topic.
+- Category.
+- Selected AI provider.
+- Selected voice.
+- Generated script.
+- Script approval status.
+- Scene prompts.
+- Uploaded scene videos.
+- Merged video.
+- Thumbnail.
+- YouTube metadata.
+- Publishing status.
+- Scheduled date.
+- Published date.
+- YouTube URL.
+
+Allow me to reopen previous projects and continue from the last completed stage.
+
+Support draft saving.
+
+Never lose work when navigating between pages or refreshing the browser.
+
+---
+
+## 18. Eleven YouTube Agent Skills Integration
+
+Reference and integrate the following public GitHub repository:
+
+https://github.com/Jakeschincariol/youtube-agent-skill/tree/main/skills
+
+Repository: Jakeschincariol/youtube-agent-skill.
+
+Repository licence: MIT.
+
+Study the actual README, all 11 SKILL.md files, and their supporting tools before implementing.
+
+Do not merely copy the skill names into the interface. Translate their useful workflows into functional application features.
+
+Integrate these eleven skills:
+
+1. **yt-audit** — Audit channel content, consistency, packaging, and improvements.
+2. **yt-chapters** — Generate and validate YouTube chapters.
+3. **yt-comment** — Analyze comments and draft relevant replies.
+4. **yt-edit** — Create an editing decision list from transcripts.
+5. **yt-package** — Review title and thumbnail together.
+6. **yt-plan** — Plan weekly and monthly content calendars.
+7. **yt-retention** — Analyze audience retention and identify drop-off points.
+8. **yt-script** — Generate engaging scripts with hook scoring and retention beats.
+9. **yt-seo** — Generate descriptions, tags, and search-facing content.
+10. **yt-shorts** — Identify short-form clips from longer videos.
+11. **yt-viral** — Research successful content patterns in the selected niche.
+
+### Integration requirements
+
+- Read the original skill instructions.
+- Review their Python tools and supporting files.
+- Preserve their MIT licence notices.
+- Credit the original repository.
+- Adapt their workflows to the Tamil technical education niche.
+- Do not blindly execute untrusted scripts.
+- Review dependencies and security implications.
+- Use Python tools where appropriate.
+- Implement the workflows as reusable backend services.
+
+Important: These skills are primarily content-production and analysis tools. The repository itself does not implement YouTube publishing. Build OAuth and YouTube Data API integration separately.
+
+---
+
+## 19. Technical Architecture
+
+Build a scalable, maintainable application.
+
+Choose a suitable stack and explain the choice before implementation.
+
+Suggested architecture:
+
+### Frontend
+- React.
+- TypeScript.
+- Modern responsive UI.
+- Tailwind CSS.
+- Reusable components.
+- Video player.
+- Calendar interface.
+
+### Backend
+- ASP.NET Core Web API or another suitable backend.
+- REST APIs.
+- Authentication and authorization.
+- Service layer.
+- Background processing.
+- Secure API integrations.
+
+### Database
+- PostgreSQL or SQL Server.
+- Persistent project storage.
+- User settings.
+- Script versions.
+- Scene metadata.
+- Upload history.
+- Scheduler jobs.
+
+### Video processing
+- FFmpeg.
+- Background worker.
+- File validation.
+- Audio mixing.
+- Video normalization.
+- Final rendering.
+
+### Storage
+- Local development storage.
+- Configurable production object storage.
+- Secure upload and download.
+- File lifecycle management.
+
+### AI integrations
+- Provider abstraction layer.
+- Gemini adapter.
+- OpenAI adapter.
+- Anthropic adapter.
+- Local open-source model adapter.
+- Voice provider abstraction.
+
+Do not hardcode API keys.
+
+Use environment variables or a secure secret manager.
+
+Use proper logging, validation, exception handling, and retry policies.
+
+---
+
+## 20. Cost Control — Extremely Important
+
+My priority is to build and operate this project without unnecessary expenses.
+
+Use free and open-source solutions wherever possible.
+
+Examples to evaluate:
+
+- React and TypeScript.
+- ASP.NET Core.
+- PostgreSQL.
+- FFmpeg.
+- Ollama.
+- Free-tier AI APIs where currently available.
+- Open-source TTS.
+- Open-source video processing.
+- Self-hosted background workers.
+
+Before adding any external service, document:
+
+1. Is it genuinely free?
+2. Does it have a free API tier?
+3. Is an API key required?
+4. What are the usage limits?
+5. Does commercial use require a paid licence?
+6. Does it require GPU resources?
+7. What happens when the free quota is exhausted?
+
+The following features must never silently incur costs:
+
+- AI script generation.
+- TTS generation.
+- Video generation.
+- Video rendering.
+- File storage.
+- YouTube uploads.
+- Background processing.
+
+Note that video generation is expected to be performed externally by me and uploaded manually. Do not introduce a paid video-generation dependency.
+
+Show a cost and usage dashboard for integrated services.
+
+---
+
+## 21. Security and Reliability
+
+Implement:
+
+- Secure Google OAuth.
+- Server-side token storage.
+- Role-based access where appropriate.
+- API key encryption.
+- Input validation.
+- File upload validation.
+- Upload size limits.
+- Secure file access.
+- Error logging.
+- Background job persistence.
+- Duplicate job protection.
+- Retry handling.
+- Database backups.
+- Audit logs for publishing approvals.
+
+Only the authenticated owner should be able to approve and publish videos.
+
+---
+
+## 22. Development Approach
+
+Do not attempt to implement everything in one giant code-generation step.
+
+Build incrementally.
+
+### Phase 1 — Foundation
+- Project structure.
+- Database.
+- Authentication.
+- Dashboard.
+- Navigation.
+- Settings.
+
+### Phase 2 — AI Script Studio
+- Three AI provider modules.
+- Topic selection.
+- Research and validation.
+- Tamil script generation.
+- Script editing.
+- Approval workflow.
+
+### Phase 3 — Character and Voice Studio
+- ZORO reference management.
+- Character consistency prompts.
+- Five young male voice options.
+- Main Tech Mentor voice.
+- Audio preview.
+- Lip-sync instructions.
+
+### Phase 4 — Scene Production
+- Scene-by-scene prompts.
+- Manual clip uploads.
+- Clip ordering.
+- Scene validation.
+
+### Phase 5 — Video Editor
+- FFmpeg integration.
+- Video merging.
+- Audio mixing.
+- Full video preview.
+- Clip replacement.
+
+### Phase 6 — YouTube Metadata
+- SEO title.
+- Description.
+- Tags.
+- Chapters.
+- Thumbnail prompt.
+- Thumbnail upload.
+
+### Phase 7 — YouTube Publishing
+- OAuth connection.
+- Upload.
+- Visibility settings.
+- Approval.
+- Publish status.
+
+### Phase 8 — Scheduler
+- Calendar.
+- Batch scheduling.
+- Background jobs.
+- Retry and failure management.
+
+### Phase 9 — YouTube Agent Skills
+- Integrate the eleven workflows.
+- Channel analytics and retention.
+- Content planning.
+- Shorts generation.
+
+---
+
+## 23. Acceptance Criteria
+
+The project is not complete until the following end-to-end workflow works:
+
+1. I open the application.
+2. I connect my YouTube channel.
+3. I select Gemini, ChatGPT, or Claude, subject to verified API access.
+4. I select C#.
+5. I select OOP.
+6. I select Encapsulation.
+7. I choose the target audience and difficulty.
+8. I click Generate Script.
+9. The application generates important interview questions and technically correct Tamil teaching scripts.
+10. I review and approve the script.
+11. The application generates scene-by-scene prompts using the exact ZORO reference.
+12. I select my required voice.
+13. I generate the scene videos externally.
+14. I upload each generated video.
+15. The application validates all clips.
+16. I click Merge Videos.
+17. The application combines the clips in the correct order.
+18. I preview the complete video.
+19. I approve the final video.
+20. The application generates title, description, tags, chapters, and thumbnail prompt.
+21. I generate and upload the thumbnail.
+22. I review the final publishing details.
+23. I click Approve & Upload.
+24. The application uploads the video to @codewithzoro786.
+25. The application stores the published video URL and status.
+26. Alternatively, I schedule it for a future date.
+27. I can create 10 videos and manage all their publishing dates from the scheduler.
+
+Every stage must save its progress.
+
+---
+
+## 24. Final Instructions to the AI Development Agent
+
+Act as a senior software architect, full-stack developer, AI integration engineer, video-processing engineer, and YouTube automation specialist.
+
+First inspect the existing project files and understand the current implementation.
+
+Do not delete or rewrite working features unnecessarily.
+
+Before coding:
+
+1. Present the proposed architecture.
+2. Explain the technology choices.
+3. Identify free and paid dependencies.
+4. Identify API limitations.
+5. Review the uploaded ZORO character reference.
+6. Inspect the eleven YouTube agent skills.
+7. Provide a phased implementation plan.
+
+Then begin implementation.
+
+Do not stop after creating a dashboard UI.
+
+Do not use fake data for functional features.
+
+Do not create buttons that do nothing.
+
+Do not mark integrations as connected without successful verification.
+
+Do not claim that audio, video, lip-sync, or YouTube uploads work until they have been tested.
+
+Use clean code, proper architecture, reusable components, and maintainable services.
+
+After each phase:
+
+- Build the application.
+- Run tests.
+- Fix errors.
+- Verify the workflow.
+- Update the implementation documentation.
+
+**The final goal: A reliable, cost-conscious, Tamil AI educational video production studio where ZORO is the consistent on-screen tech mentor, and I remain in control of every video before it reaches YouTube.**

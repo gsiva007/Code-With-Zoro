@@ -1,0 +1,304 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user studio profile, YouTube channel verification metadata, and free-tier preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 256 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 512 },
+        "youtubeChannelHandle": { "type": "string", "maxLength": 100 },
+        "youtubeChannelId": { "type": "string", "maxLength": 128 },
+        "youtubeChannelTitle": { "type": "string", "maxLength": 160 },
+        "youtubeVerified": { "type": "boolean" },
+        "defaultProvider": { "type": "string", "enum": ["gemini", "openai", "claude"] },
+        "defaultVoiceId": { "type": "string", "maxLength": 80 },
+        "timezone": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "VideoProject": {
+      "title": "VideoProject",
+      "description": "End-to-end Tamil software engineering educational video project.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subcategory": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Advanced"] },
+        "targetAudience": { "type": "string", "enum": ["Fresher", "1-3 Years", "3-5 Years", "Experienced"] },
+        "questionCount": { "type": "integer" },
+        "durationMinutes": { "type": "integer" },
+        "teachingStyle": { "type": "string", "maxLength": 120 },
+        "aiProvider": { "type": "string", "enum": ["gemini", "openai", "claude"] },
+        "aiModel": { "type": "string", "maxLength": 120 },
+        "voiceId": { "type": "string", "maxLength": 80 },
+        "voiceName": { "type": "string", "maxLength": 120 },
+        "currentStep": { "type": "integer" },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "script_generated",
+            "script_approved",
+            "scenes_ready",
+            "clips_uploaded",
+            "merged",
+            "metadata_ready",
+            "approved_ready",
+            "scheduled",
+            "published",
+            "failed"
+          ]
+        },
+        "scriptApproved": { "type": "boolean" },
+        "scenesValidated": { "type": "boolean" },
+        "videoMerged": { "type": "boolean" },
+        "videoPreviewed": { "type": "boolean" },
+        "metadataGenerated": { "type": "boolean" },
+        "thumbnailApproved": { "type": "boolean" },
+        "finalApproved": { "type": "boolean" },
+        "mergedVideoUrl": { "type": "string", "maxLength": 512 },
+        "mergedStoragePath": { "type": "string", "maxLength": 512 },
+        "mergedSizeBytes": { "type": "number" },
+        "mergedDurationSec": { "type": "number" },
+        "thumbnailUrl": { "type": "string", "maxLength": 512 },
+        "youtubeVideoId": { "type": "string", "maxLength": 64 },
+        "youtubeUrl": { "type": "string", "maxLength": 512 },
+        "publishStatus": { "type": "string", "enum": ["none", "scheduled", "uploading", "published", "failed"] },
+        "scheduledAt": { "type": "string", "maxLength": 64 },
+        "publishedAt": { "type": "string", "maxLength": 64 },
+        "timezone": { "type": "string", "maxLength": 80 },
+        "visibility": { "type": "string", "enum": ["private", "unlisted", "public"] },
+        "madeForKids": { "type": "boolean" },
+        "playlistId": { "type": "string", "maxLength": 128 },
+        "bgMusicEnabled": { "type": "boolean" },
+        "bgMusicVolume": { "type": "number" },
+        "bgMusicTrack": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "category", "subcategory", "topic", "difficulty", "targetAudience", "status", "currentStep", "createdAt", "updatedAt"]
+    },
+    "ProjectScript": {
+      "title": "ProjectScript",
+      "description": "Tamil educational script with structured interview questions and hook score.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "version": { "type": "integer" },
+        "hook": { "type": "string", "maxLength": 4000 },
+        "outro": { "type": "string", "maxLength": 4000 },
+        "questions": { "type": "array" },
+        "fullText": { "type": "string", "maxLength": 40000 },
+        "hookScore": { "type": "number" },
+        "approved": { "type": "boolean" },
+        "providerUsed": { "type": "string", "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "projectId", "ownerId", "version", "hook", "questions", "approved", "createdAt", "updatedAt"]
+    },
+    "ProjectScene": {
+      "title": "ProjectScene",
+      "description": "Scene-by-scene ZORO identity-locked prompt, voice audio, and uploaded video clip.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sceneOrder": { "type": "integer" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "durationSec": { "type": "number" },
+        "dialogue": { "type": "string", "maxLength": 6000 },
+        "speaker": { "type": "string", "maxLength": 100 },
+        "voiceId": { "type": "string", "maxLength": 80 },
+        "characterAction": { "type": "string", "maxLength": 1000 },
+        "facialExpression": { "type": "string", "maxLength": 400 },
+        "cameraMovement": { "type": "string", "maxLength": 400 },
+        "backgroundEnv": { "type": "string", "maxLength": 800 },
+        "visualEffects": { "type": "string", "maxLength": 600 },
+        "soundEffects": { "type": "string", "maxLength": 400 },
+        "bgMusicNote": { "type": "string", "maxLength": 400 },
+        "fullPrompt": { "type": "string", "maxLength": 10000 },
+        "audioUrl": { "type": "string", "maxLength": 512 },
+        "audioStoragePath": { "type": "string", "maxLength": 512 },
+        "videoUrl": { "type": "string", "maxLength": 512 },
+        "videoStoragePath": { "type": "string", "maxLength": 512 },
+        "videoFileName": { "type": "string", "maxLength": 256 },
+        "videoSizeBytes": { "type": "number" },
+        "videoDurationSec": { "type": "number" },
+        "videoWidth": { "type": "integer" },
+        "videoHeight": { "type": "integer" },
+        "storageProvider": { "type": "string", "enum": ["firebase_storage", "browser_indexeddb"] },
+        "lipSyncStatus": { "type": "string", "enum": ["pending_audio", "audio_ready", "needs_manual_review", "verified"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "projectId", "ownerId", "sceneOrder", "title", "durationSec", "dialogue", "fullPrompt", "lipSyncStatus", "createdAt", "updatedAt"]
+    },
+    "YouTubeMetadata": {
+      "title": "YouTubeMetadata",
+      "description": "YouTube SEO title, description, tags, chapters, and approved thumbnail metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 5000 },
+        "tags": { "type": "array" },
+        "chapters": { "type": "string", "maxLength": 4000 },
+        "thumbnailPrompt": { "type": "string", "maxLength": 4000 },
+        "thumbnailUrl": { "type": "string", "maxLength": 512 },
+        "thumbnailStoragePath": { "type": "string", "maxLength": 512 },
+        "thumbnailWidth": { "type": "integer" },
+        "thumbnailHeight": { "type": "integer" },
+        "thumbnailSizeBytes": { "type": "number" },
+        "thumbnailApproved": { "type": "boolean" },
+        "publishWithoutThumbnail": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "projectId", "ownerId", "title", "description", "thumbnailApproved", "updatedAt"]
+    },
+    "ScheduledJob": {
+      "title": "ScheduledJob",
+      "description": "Persistent scheduled YouTube publishing job.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectTitle": { "type": "string", "maxLength": 200 },
+        "scheduledFor": { "type": "string", "maxLength": 64 },
+        "timezone": { "type": "string", "maxLength": 80 },
+        "visibility": { "type": "string", "enum": ["private", "unlisted", "public"] },
+        "madeForKids": { "type": "boolean" },
+        "playlistId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["scheduled", "paused", "uploading", "published", "failed", "cancelled"] },
+        "retryCount": { "type": "integer" },
+        "lastError": { "type": "string", "maxLength": 1000 },
+        "youtubeVideoId": { "type": "string", "maxLength": 64 },
+        "youtubeUrl": { "type": "string", "maxLength": 512 },
+        "youtubePublishAtSynced": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "projectId", "projectTitle", "scheduledFor", "timezone", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable audit record for script, video, and YouTube publishing approvals.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "maxLength": 120 },
+        "step": { "type": "integer" },
+        "details": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "projectId", "action", "step", "createdAt"]
+    },
+    "AgentRun": {
+      "title": "AgentRun",
+      "description": "Saved run output from one of the 11 YouTube Agent Skills.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "projectId": { "type": "string", "maxLength": 128 },
+        "skillId": { "type": "string", "maxLength": 64 },
+        "title": { "type": "string", "maxLength": 200 },
+        "outputSummary": { "type": "string", "maxLength": 2000 },
+        "payload": { "type": "string", "maxLength": 40000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "skillId", "title", "outputSummary", "createdAt"]
+    },
+    "ProviderUsage": {
+      "title": "ProviderUsage",
+      "description": "AI/TTS provider cost and quota usage tracking record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "provider": { "type": "string", "maxLength": 64 },
+        "model": { "type": "string", "maxLength": 120 },
+        "operation": { "type": "string", "maxLength": 120 },
+        "estimatedCostUsd": { "type": "number" },
+        "freeTier": { "type": "boolean" },
+        "tokensUsed": { "type": "integer" },
+        "status": { "type": "string", "enum": ["success", "error", "blocked_paid"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "provider", "model", "operation", "freeTier", "status", "createdAt"]
+    },
+    "CustomTopic": {
+      "title": "CustomTopic",
+      "description": "User-added custom educational category, subcategory, and topic.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "subcategory": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "category", "subcategory", "topic", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user studio profile and YouTube verification state."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/VideoProject" },
+      "description": "Video production project records owned by a single user."
+    },
+    "/projects/{projectId}/scripts/{scriptId}": {
+      "schema": { "$ref": "#/entities/ProjectScript" },
+      "description": "Script versions for a project, gated by parent project ownership."
+    },
+    "/projects/{projectId}/scenes/{sceneId}": {
+      "schema": { "$ref": "#/entities/ProjectScene" },
+      "description": "Scene-by-scene ZORO prompts and clip metadata for a project."
+    },
+    "/projects/{projectId}/metadata/{metaId}": {
+      "schema": { "$ref": "#/entities/YouTubeMetadata" },
+      "description": "YouTube SEO metadata and thumbnail approval state for a project."
+    },
+    "/scheduledJobs/{jobId}": {
+      "schema": { "$ref": "#/entities/ScheduledJob" },
+      "description": "Persistent scheduled YouTube publishing jobs."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable publishing and approval audit trail."
+    },
+    "/agentRuns/{runId}": {
+      "schema": { "$ref": "#/entities/AgentRun" },
+      "description": "Saved outputs from the 11 YouTube Agent Skills."
+    },
+    "/providerUsage/{usageId}": {
+      "schema": { "$ref": "#/entities/ProviderUsage" },
+      "description": "Usage and zero-cost guard telemetry per AI/TTS operation."
+    },
+    "/customTopics/{topicId}": {
+      "schema": { "$ref": "#/entities/CustomTopic" },
+      "description": "Custom topics added by the creator."
+    }
+  }
+}
